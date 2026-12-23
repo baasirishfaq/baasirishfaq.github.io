@@ -1,0 +1,44 @@
+/* Term switcher (Term 1 / Term 2) — same as the Term 2 page */
+.term-switch { position: relative; }
+.term-switch summary {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 8px 14px;
+  color: var(--ink); background: var(--surface-strong);
+  border: 1px solid var(--line); border-radius: 99px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  cursor: pointer; list-style: none;
+  transition: border-color .2s ease;
+}
+.term-switch summary::-webkit-details-marker { display: none; }
+.term-switch summary:hover, .term-switch[open] summary { border-color: var(--accent); }
+.term-switch summary svg { color: var(--accent); transition: transform .2s ease; }
+.term-switch[open] summary svg { transform: rotate(180deg); }
+.term-short { display: none; }
+.term-menu {
+  position: absolute; z-index: 30; top: calc(100% + 8px); right: 0;
+  width: 260px; margin: 0; padding: 6px; list-style: none;
+  background: var(--surface-strong); border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: var(--shadow);
+  transform-origin: top right;
+}
+.term-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.term-switch[open] .term-menu { animation: term-menu-in .18s cubic-bezier(.2, .8, .2, 1); }
+@keyframes term-menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+.term-menu a { display: block; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+.term-menu a:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.term-menu a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.term-menu strong { display: block; font-size: 13px; font-weight: 600; }
+.term-menu a[aria-current="page"] strong { color: var(--accent); }
+.term-menu span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+@media (max-width: 520px) {
+  .term-full { display: none; }
+  .term-short { display: inline; }
+  .term-switch { position: static; }
+  .term-switch summary { padding-inline: 11px; gap: 6px; }
+  .term-menu { position: absolute; top: 64px; left: 0; right: 0; width: auto; }
+  .theme-toggle { white-space: nowrap; min-width: 0; }
+  .nav-right { gap: 8px; }
+}

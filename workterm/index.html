@@ -9,7 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="switch.css">
   <script src="script.js" defer></script>
+  <script src="switch.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to report</a>
@@ -24,6 +26,13 @@
           <a href="#goals">Goals</a>
           <a href="#conclusion">Conclusion</a>
         </div>
+        <details class="term-switch">
+          <summary aria-label="Switch work term report"><span class="term-full">Co-op Term 1</span><span class="term-short">Term 1</span><svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <ul class="term-menu">
+            <li><a href="index.html" aria-current="page"><strong>Co-op Term 1</strong><span>TextNow · Summer 2026</span></a></li>
+            <li><a href="../workterm2/index.html"><strong>Co-op Term 2</strong><span>Forum Asset Management · Fall 2026</span></a></li>
+          </ul>
+        </details>
         <button class="menu-toggle" type="button" aria-controls="navigation-links" aria-label="Open navigation" aria-expanded="false">≡</button>
         <button class="theme-toggle" type="button" aria-label="Switch to light theme">Light mode</button>
       </div>
