@@ -284,6 +284,12 @@ footer a { display: inline-block; padding: 12px 0; text-decoration-color: var(--
   .goal-statement { font-size: 18px; }
   footer > div { padding: 24px 0; align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; }
 }
+/* Very narrow phones (about 360px and below): let the name wrap so the
+   top bar fits, the same way the Term 1 page does */
+@media (max-width: 380px) {
+  .brand { white-space: normal; line-height: 1.4; }
+  .theme-toggle { padding-inline: 9px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
